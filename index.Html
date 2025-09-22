@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلاش ديسك البكالوريا الشامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff; /* أزرق */
+            --secondary-color: #ffc107; /* أصفر */
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --dark-bg: #e9ecef;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero-section {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1550993074-b5c65f29918b?q=80&w=1632&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-section h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero-section p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+
+        .hero-section .price {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-top: -15px;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: #333;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2em;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-item h3 {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Form Styling */
+        .form-section {
+            background-color: var(--dark-bg);
+            padding: 60px 20px;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: right;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+        
+        .form-group select {
+            direction: rtl;
+        }
+
+        .form-submit-button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .form-submit-button:hover {
+            background-color: #0056b3;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border-top-left-radius: 50px;
+            border-top-right-radius: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2em;
+            }
+            .hero-section p {
+                font-size: 1.2em;
+            }
+            .section h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="container hero-content">
+            <h1>وداعاً للقلق! كل ما تحتاجه للنجاح في البكالوريا</h1>
+            <p>فلاش ديسك البكالوريا الشامل: أداة النجاح التي ستوفر عليك الوقت والمال والجهد.</p>
+            <div class="price">السعر: 2800 دج</div>
+            <a href="#order" class="cta-button">اطلبه الآن</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <h2>لماذا تختار فلاش ديسك البكالوريا؟</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-chalkboard-user feature-icon"></i>
+                        <h3>لا حاجة للدروس الخصوصية</h3>
+                        <p>محتوى غني وشامل يغنيك عن الدروس الإضافية والبحث عن المراجع.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-book-open feature-icon"></i>
+                        <h3>محتوى شامل لكل المواد والشعب</h3>
+                        <p>من الفيزياء إلى الفلسفة، كل ما يحتاجه الطالب موجود في مكان واحد.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-graduation-cap feature-icon"></i>
+                        <h3>أفضل الأساتذة في مكان واحد</h3>
+                        <p>تم اختيار المحتوى بعناية من أساتذة أكفاء لضمان وصول المعلومة بسهولة.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-pencil-ruler feature-icon"></i>
+                        <h3>تمارين وملخصات مفصلة</h3>
+                        <p>مئات التمارين مع حلولها لمساعدتك على إتقان الدروس بكل سهولة.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-file-invoice feature-icon"></i>
+                        <h3>بكالوريات سابقة مفصلة</h3>
+                        <p>استعد للاختبار بثقة من خلال دراسة الامتحانات السابقة مع الحلول الكاملة.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-gift feature-icon"></i>
+                        <h3>مفاجآت أخرى كثيرة</h3>
+                        <p>اكتشف محتوى إضافي ومكافآت حصرية ستزيد من فرصك في النجاح.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="background-color: var(--light-bg);">
+            <div class="container">
+                <h2>النتائج التي ستحصل عليها</h2>
+                <div class="features-grid">
+                    <div class="feature-item" style="background-color: #fff;">
+                        <i class="fas fa-clock feature-icon"></i>
+                        <h3>وفر وقتك وجهدك</h3>
+                        <p>استغل وقتك في الدراسة الفعلية بدلاً من البحث عن المراجع.</p>
+                    </div>
+                    <div class="feature-item" style="background-color: #fff;">
+                        <i class="fas fa-trophy feature-icon"></i>
+                        <h3>حقق أعلى الدرجات</h3>
+                        <p>محتوى مصمم خصيصاً لمساعدتك على التفوق في جميع المواد.</p>
+                    </div>
+                    <div class="feature-item" style="background-color: #fff;">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <h3>راحة البال</h3>
+                        <p>قل وداعاً للقلق، فكل ما تحتاجه للنجاح موجود في متناول يدك.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="order" class="form-section">
+            <div class="container">
+                <h2>اطلب نسختك الآن!</h2>
+                <p>املأ النموذج التالي لكي نتمكن من توصيل الطلبية إليك.</p>
+                <form id="orderForm" class="form-container">
+                    <div class="form-group">
+                        <label for="name">الاسم واللقب</label>
+                        <input type="text" id="name" name="الاسم واللقب" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="رقم الهاتف" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="wilaya">الولاية</label>
+                        <select id="wilaya" name="الولاية" required>
+                            <option value="">اختر ولايتك</option>
+                            <option value="Adrar">أدرار</option>
+                            <option value="Chlef">الشلف</option>
+                            <option value="Laghouat">الأغواط</option>
+                            <option value="Oum El Bouaghi">أم البواقي</option>
+                            <option value="Batna">باتنة</option>
+                            <option value="Béjaïa">بجاية</option>
+                            <option value="Biskra">بسكرة</option>
+                            <option value="Béchar">بشار</option>
+                            <option value="Blida">البليدة</option>
+                            <option value="Bouira">البويرة</option>
+                            <option value="Tamanrasset">تمنراست</option>
+                            <option value="Tébessa">تبسة</option>
+                            <option value="Tlemcen">تلمسان</option>
+                            <option value="Tiaret">تيارت</option>
+                            <option value="Tizi Ouzou">تيزي وزو</option>
+                            <option value="Alger">الجزائر</option>
+                            <option value="Djelfa">الجلفة</option>
+                            <option value="Jijel">جيجل</option>
+                            <option value="Sétif">سطيف</option>
+                            <option value="Saïda">سعيدة</option>
+                            <option value="Skikda">سكيكدة</option>
+                            <option value="Sidi Bel Abbès">سيدي بلعباس</option>
+                            <option value="Annaba">عنابة</option>
+                            <option value="Guelma">قالمة</option>
+                            <option value="Constantine">قسنطينة</option>
+                            <option value="Médéa">المدية</option>
+                            <option value="Mostaganem">مستغانم</option>
+                            <option value="M'Sila">المسيلة</option>
+                            <option value="Mascara">معسكر</option>
+                            <option value="Ouargla">ورقلة</option>
+                            <option value="Oran">وهران</option>
+                            <option value="El Bayadh">البيض</option>
+                            <option value="Illizi">إليزي</option>
+                            <option value="Bordj Bou Arréridj">برج بوعريريج</option>
+                            <option value="Boumerdès">بومرداس</option>
+                            <option value="El Tarf">الطارف</option>
+                            <option value="Tindouf">تندوف</option>
+                            <option value="Tissemsilt">تيسمسيلت</option>
+                            <option value="El Oued">الوادي</option>
+                            <option value="Khenchela">خنشلة</option>
+                            <option value="Souk Ahras">سوق أهراس</option>
+                            <option value="Tipaza">تيبازة</option>
+                            <option value="Mila">ميلة</option>
+                            <option value="Aïn Defla">عين الدفلى</option>
+                            <option value="Naâma">النعامة</option>
+                            <option value="Aïn Témouchent">عين تموشنت</option>
+                            <option value="Ghardaïa">غرداية</option>
+                            <option value="Relizane">غليزان</option>
+                            <option value="Timimoun">تيميمون</option>
+                            <option value="Bordj Badji Mokhtar">برج باجي مختار</option>
+                            <option value="Ouled Djellal">أولاد جلال</option>
+                            <option value="Béni Abbès">بني عباس</option>
+                            <option value="In Salah">عين صالح</option>
+                            <option value="In Guezzam">عين قزام</option>
+                            <option value="Touggourt">تقرت</option>
+                            <option value="Djanet">جانت</option>
+                            <option value="El M'ghair">المغير</option>
+                            <option value="El Menia">المنيعة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="commune">البلدية</label>
+                        <input type="text" id="commune" name="البلدية" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialty">الشعبة</label>
+                        <select id="specialty" name="الشعبة" required>
+                            <option value="">اختر شعبتك</option>
+                            <option value="Sciences Naturelles">علوم طبيعية</option>
+                            <option value="Technique Mathématiques">تقني رياضي</option>
+                            <option value="Lettres et Philosophie">أداب وفلسفة</option>
+                            <option value="Langues Etrangères">لغات أجنبية</option>
+                            <option value="Gestion et Economie">تسيير واقتصاد</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="form-submit-button">أرسل الطلب</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 جميع الحقوق محفوظة. فلاش ديسك البكالوريا الشامل.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('orderForm');
+        form.addEventListener('submit', function(event) {
+            // منع إرسال النموذج بالطريقة الافتراضية
+            event.preventDefault();
+
+            // جمع بيانات النموذج
+            const formData = new FormData(form);
+
+            // إرسال البيانات إلى السكربت الذي أنشأته
+            const url = 'https://script.google.com/macros/s/AKfycbxRPoMG4SR0xen9XXxTnSIFnY9rX9P4GquhTPc15CkvM8TyxN-OynGVEo0JkQQ1I4Cr/exec'; // استبدل هذا الرابط برابط السكربت الخاص بك
+            fetch(url, {
+                method: 'POST',
+                body: formData
+            }).then(response => {
+                if (response.ok) {
+                    // إذا كان الإرسال ناجحًا، أظهر الرسالة المنبثقة
+                    alert('تم إرسال معلوماتك! سنتصل بك لتأكيد الطلبية قريباً أيها الناجح المتفوق.');
+                    form.reset(); // إعادة تعيين الحقول
+                } else {
+                    alert('عذراً، حدث خطأ أثناء إرسال طلبك. يرجى المحاولة مرة أخرى.');
+                }
+            }).catch(error => {
+                console.error('Error:', error);
+                alert('عذراً، حدث خطأ أثناء إرسال طلبك. يرجى المحاولة مرة أخرى.');
+            });
+        });
+    </script>
+</body>
+</html>
